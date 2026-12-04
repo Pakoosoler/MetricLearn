@@ -15,14 +15,14 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 import { exportGradebookToCsv } from '../lib/gradeUtils';
 import {
   computeCourseAutoStats,
   computeStudentAutoMetrics,
 } from '../lib/metricsEngine';
 import { getTodayKey } from '../data/seedData';
-import type { VisibilityScope } from '../types/aulora';
+import type { VisibilityScope } from '../types/metriclearn';
 import { CircularScoreRing } from '../components/CircularScoreRing';
 
 export const CommandCenterView: React.FC = () => {
@@ -42,7 +42,7 @@ export const CommandCenterView: React.FC = () => {
     deleteQuickNote,
     addCourse,
     seedFirebaseAccount,
-  } = useAulora();
+  } = useMetricLearn();
 
   const [newNoteText, setNewNoteText] = useState('');
   const [showNoteForm, setShowNoteForm] = useState(false);
@@ -326,7 +326,7 @@ export const CommandCenterView: React.FC = () => {
           </div>
           <div className="max-w-md space-y-1">
             <h2 className="font-display text-xl font-bold text-on-surface">
-              Tu espacio Aulora está listo y vacío
+              Tu espacio MetricLearn está listo y vacío
             </h2>
             <p className="text-sm text-on-surface-variant">
               Crea tu primer grupo desde cero (privado o compartido) o carga cursos de demostración para ver cómo todas las medias y métricas se calculan solas.

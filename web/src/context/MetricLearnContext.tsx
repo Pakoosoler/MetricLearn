@@ -38,7 +38,7 @@ import type {
   CourseMetricsConfig,
   FacultyObservation,
   GradeValue,
-  AuloraDataset,
+  MetricLearnDataset,
   LessonPlan,
   LessonResource,
   NavTab,
@@ -48,9 +48,9 @@ import type {
   TermId,
   UserProfile,
   VisibilityScope,
-} from '../types/aulora';
+} from '../types/metriclearn';
 
-const EMPTY_DATASET: AuloraDataset = {
+const EMPTY_DATASET: MetricLearnDataset = {
   courses: [],
   students: [],
   assessments: {},
@@ -79,7 +79,7 @@ function pickAvatarColor(seed: string): string {
   return AVATAR_PALETTE[Math.abs(hash) % AVATAR_PALETTE.length];
 }
 
-interface AuloraContextValue {
+interface MetricLearnContextValue {
   firebaseUser: User | null;
   profile: UserProfile | null;
   authLoading: boolean;
@@ -94,7 +94,7 @@ interface AuloraContextValue {
   setSelectedStudentId: (id: string) => void;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
-  dataset: AuloraDataset;
+  dataset: MetricLearnDataset;
   activeCourse: Course | null;
   activeCourseStudents: Student[];
   activeCourseAssessments: Assessment[];
@@ -108,7 +108,12 @@ interface AuloraContextValue {
 
   // Auth actions
   loginWithEmail: (email: string, password: string) => Promise<void>;
-  registerWithEmail: (name: string, email: string, password: string) => Promise<void>;
+  registerWithEmail: (
+    name: string,
+    email: string,
+    password: string,
+    role?: 'teacher' | 'student',
+  ) => Promise<void>;
   loginWithGoogle: () => Promise<void>;
   logout: () => Promise<void>;
   seedFirebaseAccount: () => Promise<void>;
@@ -185,12 +190,12 @@ interface AuloraContextValue {
   deleteQuickNote: (noteId: string) => Promise<void>;
 }
 
-const AuloraContext = createContext<AuloraContextValue | null>(null);
+const MetricLearnContext = createContext<MetricLearnContextValue | null>(null);
 
-export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const MetricLearnProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [authLoading, setAuthLoading] = useState<boolean>(true);
-  const [dataset, setDataset] = useState<AuloraDataset>(EMPTY_DATASET);
+  const [dataset, setDataset] = useState<MetricLearnDataset>(EMPTY_DATASET);
   const [activeTab, setActiveTab] = useState<NavTab>('command');
   const [activeCourseId, setActiveCourseId] = useState<string>('');
   const [activeTerm, setActiveTerm] = useState<TermId>('term2');
@@ -200,6 +205,7 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   const [defaultMetricsConfig, setDefaultMetricsConfig] = useState<CourseMetricsConfig>(
     DEFAULT_METRICS_CONFIG,
   );
+  const [userRole, setUserRole] = useState<'teacher' | 'student'>('teacher');
 
   // Listen to Firebase Auth state (100% Cloud-synced)
   useEffect(() => {
@@ -214,7 +220,7 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
           {
             uid: user.uid,
             displayName: user.displayName || user.email?.split('@')[0] || 'Docente',
-            email: user.email || 'docente@aulora.edu',
+            email: user.email || 'docente@metriclearn.edu',
             role: 'teacher',
             updatedAt: new Date().toISOString(),
           },
@@ -265,9 +271,15 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     const unsubUserDoc = onSnapshot(doc(firestore, 'users', uid), (snap) => {
       if (snap.exists()) {
-        const data = snap.data() as { metricsConfig?: CourseMetricsConfig };
+        const data = snap.data() as {
+          metricsConfig?: CourseMetricsConfig;
+          role?: 'teacher' | 'student';
+        };
         if (data.metricsConfig) {
           setDefaultMetricsConfig(data.metricsConfig);
+        }
+        if (data.role === 'student' || data.role === 'teacher') {
+          setUserRole(data.role);
         }
       }
     });
@@ -470,18 +482,19 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
   const profile: UserProfile | null = useMemo(() => {
     if (!firebaseUser) return null;
-    const fallbackName = firebaseUser.email?.split('@')[0] || 'Docente';
+    const fallbackName = firebaseUser.email?.split('@')[0] || 'Usuario';
     return {
       uid: firebaseUser.uid,
       email: firebaseUser.email ?? '',
       displayName: firebaseUser.displayName || fallbackName,
-      roleTitle: 'Docente',
-      department: 'Espacio Aulora',
+      role: userRole,
+      roleTitle: userRole === 'student' ? 'Alumno' : 'Docente',
+      department: 'Espacio MetricLearn',
       schoolIds: [],
       activeCycle: 'Curso 2025/26',
       defaultMetricsConfig,
     };
-  }, [firebaseUser, defaultMetricsConfig]);
+  }, [firebaseUser, defaultMetricsConfig, userRole]);
 
   const activeCourse: Course | null = useMemo(() => {
     if (dataset.courses.length === 0) return null;
@@ -531,22 +544,39 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   }, []);
 
   const registerWithEmail = useCallback(
-    async (name: string, email: string, password: string) => {
+    async (
+      name: string,
+      email: string,
+      password: string,
+      role: 'teacher' | 'student' = 'teacher',
+    ) => {
       if (!auth) throw new Error('Firebase no disponible');
       const cred = await createUserWithEmailAndPassword(auth, email, password);
       await updateProfile(cred.user, { displayName: name });
+      setUserRole(role);
       if (db) {
         const now = new Date().toISOString();
         await setDoc(doc(db, 'users', cred.user.uid), {
           uid: cred.user.uid,
           email,
           displayName: name,
-          roleTitle: 'Docente',
-          role: 'teacher',
+          roleTitle: role === 'student' ? 'Alumno' : 'Docente',
+          role,
           schoolIds: [],
           createdAt: now,
           updatedAt: now,
         });
+        await setDoc(
+          doc(db, 'userDirectory', cred.user.uid),
+          {
+            uid: cred.user.uid,
+            displayName: name,
+            email,
+            role,
+            updatedAt: now,
+          },
+          { merge: true },
+        ).catch(() => undefined);
       }
     },
     [],
@@ -764,7 +794,7 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
         }).catch(() =>
           setDoc(userRef, {
             uid: firebaseUser.uid,
-            email: firebaseUser.email || 'docente@aulora.edu',
+            email: firebaseUser.email || 'docente@metriclearn.edu',
             displayName:
               firebaseUser.displayName || firebaseUser.email?.split('@')[0] || 'Docente',
             role: 'teacher',
@@ -1100,7 +1130,7 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     [firebaseUser],
   );
 
-  const value: AuloraContextValue = {
+  const value: MetricLearnContextValue = {
     firebaseUser,
     profile,
     authLoading,
@@ -1147,11 +1177,11 @@ export const AuloraProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     deleteQuickNote,
   };
 
-  return <AuloraContext.Provider value={value}>{children}</AuloraContext.Provider>;
+  return <MetricLearnContext.Provider value={value}>{children}</MetricLearnContext.Provider>;
 };
 
-export function useAulora(): AuloraContextValue {
-  const ctx = useContext(AuloraContext);
-  if (!ctx) throw new Error('useAulora debe usarse dentro de AuloraProvider');
+export function useMetricLearn(): MetricLearnContextValue {
+  const ctx = useContext(MetricLearnContext);
+  if (!ctx) throw new Error('useMetricLearn debe usarse dentro de MetricLearnProvider');
   return ctx;
 }

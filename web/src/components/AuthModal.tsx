@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Cloud, Database, LogIn, LogOut, X } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 
 interface AuthModalProps {
   open: boolean;
@@ -15,9 +15,10 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose }) => {
     loginWithGoogle,
     logout,
     seedFirebaseAccount,
-  } = useAulora();
+  } = useMetricLearn();
 
   const [isRegister, setIsRegister] = useState(false);
+  const [role, setRole] = useState<'teacher' | 'student'>('teacher');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -32,7 +33,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose }) => {
     setBusy(true);
     try {
       if (isRegister) {
-        await registerWithEmail(name || 'Docente', email, password);
+        await registerWithEmail(name || 'Usuario', email, password, role);
       } else {
         await loginWithEmail(email, password);
       }
@@ -74,7 +75,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose }) => {
           </div>
           <div>
             <h2 className="font-display text-lg font-bold text-on-surface">
-              {firebaseUser ? 'Tu Cuenta Aulora' : 'Acceder a Aulora'}
+              {firebaseUser ? 'Tu Cuenta MetricLearn' : 'Acceder a MetricLearn'}
             </h2>
             <p className="text-xs text-on-surface-variant">
               {firebaseUser ? 'Sesión sincronizada con Firebase' : 'Inicia sesión o regístrate'}
@@ -129,19 +130,45 @@ export const AuthModal: React.FC<AuthModalProps> = ({ open, onClose }) => {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3">
             {isRegister && (
-              <div>
-                <label className="block text-xs font-semibold text-on-surface-variant mb-1">
-                  Nombre completo
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Tu nombre"
-                  className="w-full px-3 py-2 rounded-lg border border-border-default text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
-                />
-              </div>
+              <>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRole('teacher')}
+                    className={`py-2 rounded-xl border text-xs font-bold ${
+                      role === 'teacher'
+                        ? 'border-primary bg-soft-accent text-primary'
+                        : 'border-border-default text-on-surface-variant'
+                    }`}
+                  >
+                    Soy Profesor
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setRole('student')}
+                    className={`py-2 rounded-xl border text-xs font-bold ${
+                      role === 'student'
+                        ? 'border-secondary bg-secondary-container/50 text-on-secondary-container'
+                        : 'border-border-default text-on-surface-variant'
+                    }`}
+                  >
+                    Soy Alumno
+                  </button>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface-variant mb-1">
+                    Nombre completo
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Tu nombre"
+                    className="w-full px-3 py-2 rounded-lg border border-border-default text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
+                  />
+                </div>
+              </>
             )}
             <div>
               <label className="block text-xs font-semibold text-on-surface-variant mb-1">

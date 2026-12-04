@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, UserPlus, Users, X } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
-import type { VisibilityScope } from '../types/aulora';
+import { useMetricLearn } from '../context/MetricLearnContext';
+import type { VisibilityScope } from '../types/metriclearn';
 
 interface AddStudentModalProps {
   open: boolean;
@@ -14,7 +14,7 @@ export const AddStudentModal: React.FC<AddStudentModalProps> = ({
   onClose,
   courseId,
 }) => {
-  const { addStudent } = useAulora();
+  const { addStudent } = useMetricLearn();
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [code, setCode] = useState('');

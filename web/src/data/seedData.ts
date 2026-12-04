@@ -1,14 +1,14 @@
-import type { AuloraDataset } from '../types/aulora';
+import type { MetricLearnDataset } from '../types/metriclearn';
 
 export const DEMO_USER_ID = 'demo-teacher-elena';
 export const DEMO_CO_TEACHER_ID = 'teacher-markus-reynolds';
-export const DEMO_SCHOOL_ID = 'ies-aulora-stem';
+export const DEMO_SCHOOL_ID = 'ies-metriclearn-stem';
 
 export function getTodayKey(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
-export function createSeedDataset(ownerId: string = DEMO_USER_ID): AuloraDataset {
+export function createSeedDataset(ownerId: string = DEMO_USER_ID): MetricLearnDataset {
   const today = getTodayKey();
   const nowIso = new Date().toISOString();
 

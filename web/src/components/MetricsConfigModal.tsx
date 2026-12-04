@@ -6,13 +6,13 @@ import type {
   CourseMetricsConfig,
   CustomMetricDefinition,
   RoundingMode,
-} from '../types/aulora';
+} from '../types/metriclearn';
 import {
   evaluateCustomFormula,
   PRESET_CUSTOM_METRICS,
   resolveCourseMetricsConfig,
 } from '../lib/metricsEngine';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 
 interface MetricsConfigModalProps {
   open: boolean;
@@ -25,7 +25,7 @@ export const MetricsConfigModal: React.FC<MetricsConfigModalProps> = ({
   onClose,
   course,
 }) => {
-  const { updateCourseMetricsConfig } = useAulora();
+  const { updateCourseMetricsConfig } = useMetricLearn();
   const initial = resolveCourseMetricsConfig(course);
 
   const [tab, setTab] = useState<'rules' | 'custom'>('rules');
@@ -135,7 +135,7 @@ export const MetricsConfigModal: React.FC<MetricsConfigModalProps> = ({
               Automatización y Métricas Personalizadas
             </h3>
             <p className="text-xs text-on-surface-variant">
-              Tú solo introduces notas, asistencia y puntos; Aulora calcula el resto solo.
+              Tú solo introduces notas, asistencia y puntos; MetricLearn calcula el resto solo.
             </p>
           </div>
         </div>

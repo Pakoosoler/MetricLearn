@@ -1,4 +1,4 @@
-# Aulora — Esquema de Base de Datos Firebase (Cloud Firestore)
+# MetricLearn — Esquema de Base de Datos Firebase (Cloud Firestore)
 
 Este documento define el modelo de datos compartido entre la **Web App (React + TypeScript)** y la futura **App Android (Kotlin + Jetpack Compose)** usando un único proyecto de Firebase.
 

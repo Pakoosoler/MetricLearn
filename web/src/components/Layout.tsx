@@ -16,8 +16,8 @@ import {
   User,
   X,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
-import type { NavTab } from '../types/aulora';
+import { useMetricLearn } from '../context/MetricLearnContext';
+import type { NavTab } from '../types/metriclearn';
 import { AuthModal } from './AuthModal';
 
 const NAV_ITEMS: {
@@ -44,7 +44,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
     dataset,
     setActiveCourseId,
     setSelectedStudentId,
-  } = useAulora();
+  } = useMetricLearn();
 
   // Collapsible / desplegable sidebar across all screen sizes
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -99,7 +99,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                 </div>
                 <div>
                   <span className="font-display text-lg font-bold text-on-surface tracking-tight block leading-none">
-                    AULORA
+                    MetricLearn
                   </span>
                   <span className="text-[11px] font-semibold text-on-surface-variant tracking-wide">
                     Espacio Docente
@@ -230,7 +230,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
                   <GraduationCap className="w-4 h-4" />
                 </div>
                 <span className="font-display text-base font-bold text-on-surface tracking-tight hidden sm:inline">
-                  AULORA
+                  MetricLearn
                 </span>
               </div>
             )}

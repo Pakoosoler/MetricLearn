@@ -12,14 +12,14 @@ import {
   UserPlus,
   Users,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 import {
   computeStudentAutoMetrics,
   computeStudentCrossCourseSummary,
   formatScore,
   resolveCourseMetricsConfig,
 } from '../lib/metricsEngine';
-import type { VisibilityScope } from '../types/aulora';
+import type { VisibilityScope } from '../types/metriclearn';
 import { CircularScoreRing } from '../components/CircularScoreRing';
 import { AddStudentModal } from '../components/AddStudentModal';
 import { MetricsConfigModal } from '../components/MetricsConfigModal';
@@ -35,7 +35,7 @@ export const StudentAnalyticsView: React.FC = () => {
     setSelectedStudentId,
     setActiveCourseId,
     addObservation,
-  } = useAulora();
+  } = useMetricLearn();
 
   const [obsText, setObsText] = useState('');
   const [obsTag, setObsTag] = useState('Seguimiento Académico');

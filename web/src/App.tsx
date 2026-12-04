@@ -1,5 +1,5 @@
 import React from 'react';
-import { AuloraProvider, useAulora } from './context/AuloraContext';
+import { MetricLearnProvider, useMetricLearn } from './context/MetricLearnContext';
 import { Layout } from './components/Layout';
 import { LoginGateView } from './components/LoginGateView';
 import { CommandCenterView } from './views/CommandCenterView';
@@ -8,8 +8,8 @@ import { AttendanceBehaviorView } from './views/AttendanceBehaviorView';
 import { WeeklyPlannerView } from './views/WeeklyPlannerView';
 import { StudentAnalyticsView } from './views/StudentAnalyticsView';
 
-const AuloraRouter: React.FC = () => {
-  const { authLoading, firebaseUser, activeTab } = useAulora();
+const MetricLearnRouter: React.FC = () => {
+  const { authLoading, firebaseUser, activeTab } = useMetricLearn();
 
   if (authLoading) {
     return (
@@ -46,11 +46,11 @@ const AuloraRouter: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuloraProvider>
+    <MetricLearnProvider>
       <Layout>
-        <AuloraRouter />
+        <MetricLearnRouter />
       </Layout>
-    </AuloraProvider>
+    </MetricLearnProvider>
   );
 };
 

@@ -7,12 +7,13 @@ import {
   LogIn,
   Users,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 
 export const LoginGateView: React.FC = () => {
-  const { loginWithEmail, registerWithEmail, loginWithGoogle } = useAulora();
+  const { loginWithEmail, registerWithEmail, loginWithGoogle } = useMetricLearn();
 
   const [isRegister, setIsRegister] = useState(false);
+  const [role, setRole] = useState<'teacher' | 'student'>('teacher');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -25,7 +26,12 @@ export const LoginGateView: React.FC = () => {
     setBusy(true);
     try {
       if (isRegister) {
-        await registerWithEmail(name || 'Docente', email, password);
+        await registerWithEmail(
+          name || (role === 'student' ? 'Alumno' : 'Docente'),
+          email,
+          password,
+          role,
+        );
       } else {
         await loginWithEmail(email, password);
       }
@@ -56,13 +62,13 @@ export const LoginGateView: React.FC = () => {
           <div className="space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft-accent text-primary text-xs font-bold">
               <GraduationCap className="w-4 h-4" />
-              Cuaderno Docente Web + Android
+              MetricLearn · Profesores y Alumnos
             </div>
             <h1 className="font-display text-3xl sm:text-4xl font-bold text-on-surface leading-tight">
-              Tu gestión de aula en un entorno limpio y colaborativo.
+              Métricas educativas automáticas y aprendizaje conectado.
             </h1>
             <p className="text-sm text-on-surface-variant leading-relaxed">
-              Inicia sesión para acceder a tus propios grupos, calificaciones ponderadas, plano interactivo de asistencia y observaciones compartidas con tu departamento.
+              Accede como docente o estudiante a tus cuadernos, medias ponderadas automáticas, asistencia interactiva y datos compartidos en la nube.
             </p>
           </div>
 
@@ -70,37 +76,37 @@ export const LoginGateView: React.FC = () => {
             <div className="p-4 rounded-2xl bg-surface-container-low space-y-1">
               <div className="flex items-center gap-2 text-primary font-bold text-xs">
                 <BookOpen className="w-4 h-4" />
-                Cuaderno Inteligente
+                Notebooks y Medias Auto
               </div>
               <p className="text-xs text-on-surface-variant">
-                Notas numéricas, rúbricas L1–L4, pesos por categoría y exportación CSV.
+                Introduce solo notas base; trimestres, media final y fórmulas se calculan solos.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-surface-container-low space-y-1">
               <div className="flex items-center gap-2 text-secondary font-bold text-xs">
                 <ClipboardCheck className="w-4 h-4" />
-                Asistencia y Conducta
+                Statistics y Plano de Aula
               </div>
               <p className="text-xs text-on-surface-variant">
-                Plano de aula por pupitres, pase de lista rápido e insignias positivas.
+                Pase de lista por pupitres, porcentajes históricos e insignias de actitud.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-surface-container-low space-y-1">
               <div className="flex items-center gap-2 text-primary font-bold text-xs">
                 <Lock className="w-4 h-4" />
-                Datos Privados
+                Espacio Privado
               </div>
               <p className="text-xs text-on-surface-variant">
-                Tus notas rápidas, grupos propios y anotaciones confidenciales solo los ves tú.
+                Notas rápidas, fórmulas propias y observaciones confidenciales protegidas.
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-surface-container-low space-y-1">
               <div className="flex items-center gap-2 text-secondary font-bold text-xs">
                 <Users className="w-4 h-4" />
-                Datos Compartidos
+                Profesores y Alumnos
               </div>
               <p className="text-xs text-on-surface-variant">
-                Codocencia y observaciones del claustro sincronizadas en Firebase.
+                Preparado para compartir progreso, codocencia y seguimiento académico en vivo.
               </p>
             </div>
           </div>
@@ -108,7 +114,7 @@ export const LoginGateView: React.FC = () => {
 
         {/* Sign-in / Register Form Bento Card */}
         <div className="bento-card p-8 lg:col-span-5 flex flex-col justify-center">
-          <div className="inline-flex p-1 bg-surface-container-low rounded-full mb-6">
+          <div className="inline-flex p-1 bg-surface-container-low rounded-full mb-5">
             <button
               type="button"
               onClick={() => {
@@ -137,19 +143,51 @@ export const LoginGateView: React.FC = () => {
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {isRegister && (
-              <div>
-                <label className="block text-xs font-semibold text-on-surface-variant mb-1">
-                  Nombre y apellidos
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Ej. Laura Gómez"
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-border-default text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
-                />
-              </div>
+              <>
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface-variant mb-1">
+                    Tipo de perfil
+                  </label>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setRole('teacher')}
+                      className={`py-2 rounded-xl border text-xs font-bold transition-colors ${
+                        role === 'teacher'
+                          ? 'border-primary bg-soft-accent text-primary'
+                          : 'border-border-default text-on-surface-variant'
+                      }`}
+                    >
+                      Soy Profesor
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRole('student')}
+                      className={`py-2 rounded-xl border text-xs font-bold transition-colors ${
+                        role === 'student'
+                          ? 'border-secondary bg-secondary-container/50 text-on-secondary-container'
+                          : 'border-border-default text-on-surface-variant'
+                      }`}
+                    >
+                      Soy Alumno
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-on-surface-variant mb-1">
+                    Nombre y apellidos
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    placeholder="Ej. Laura Gómez"
+                    className="w-full px-3.5 py-2.5 rounded-xl border border-border-default text-sm focus:outline-none focus:ring-2 focus:ring-primary-container"
+                  />
+                </div>
+              </>
             )}
 
             <div>
@@ -193,7 +231,7 @@ export const LoginGateView: React.FC = () => {
               className="w-full btn-primary-gradient py-2.5 rounded-full text-sm font-semibold flex items-center justify-center gap-2 mt-1"
             >
               <LogIn className="w-4 h-4" />
-              {isRegister ? 'Crear mi cuenta' : 'Entrar a Aulora'}
+              {isRegister ? 'Crear cuenta en MetricLearn' : 'Entrar a MetricLearn'}
             </button>
           </form>
 

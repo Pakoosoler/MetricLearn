@@ -9,8 +9,8 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
-import type { LessonPlan, LessonResource } from '../types/aulora';
+import { useMetricLearn } from '../context/MetricLearnContext';
+import type { LessonPlan, LessonResource } from '../types/metriclearn';
 
 const DAYS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes'];
 const SLOTS = ['08:30', '10:00', '11:30', '13:45'];
@@ -25,7 +25,7 @@ export const WeeklyPlannerView: React.FC = () => {
     addLessonResource,
     updateLessonCompletion,
     setActiveTab,
-  } = useAulora();
+  } = useMetricLearn();
 
   const [viewScale, setViewScale] = useState<'week' | 'day'>('week');
   const [selectedDay, setSelectedDay] = useState<number>(0);
@@ -93,7 +93,7 @@ export const WeeklyPlannerView: React.FC = () => {
       resources: [],
       assignment: {
         title: `Actividad · ${lessonTitle.trim()}`,
-        description: 'Entrega en el cuaderno digital de Aulora.',
+        description: 'Entrega en el cuaderno digital de MetricLearn.',
         dueDate: 'Próxima sesión',
         completedCount: 0,
         totalCount: Math.max(1, activeCourse.studentIds.length),

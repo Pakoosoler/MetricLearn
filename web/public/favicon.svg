@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="auloraBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+    <linearGradient id="metriclearnBg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#5B46F6" />
       <stop offset="100%" stop-color="#4223DE" />
     </linearGradient>
-    <linearGradient id="auloraAccent" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+    <linearGradient id="metriclearnAccent" x1="16" y1="16" x2="48" y2="48" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#70F8E8" />
       <stop offset="100%" stop-color="#2EC4B6" />
     </linearGradient>
   </defs>
-  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#auloraBg)" />
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#metriclearnBg)" />
   <path
     d="M32 17L13 26.2L32 35.4L51 26.2L32 17Z"
     fill="#FFFFFF"
@@ -20,7 +20,7 @@
   />
   <path
     d="M49 27.2V39.5"
-    stroke="url(#auloraAccent)"
+    stroke="url(#metriclearnAccent)"
     stroke-width="3.5"
     stroke-linecap="round"
   />

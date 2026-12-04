@@ -11,7 +11,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 import {
   computeAssessmentMean,
   exportGradebookToCsv,
@@ -24,7 +24,7 @@ import {
   formatScore,
   resolveCourseMetricsConfig,
 } from '../lib/metricsEngine';
-import type { Category, RubricLevel, TermId } from '../types/aulora';
+import type { Category, RubricLevel, TermId } from '../types/metriclearn';
 import { CircularScoreRing } from '../components/CircularScoreRing';
 import { AddStudentModal } from '../components/AddStudentModal';
 import { MetricsConfigModal } from '../components/MetricsConfigModal';
@@ -51,7 +51,7 @@ export const GradebookView: React.FC = () => {
     updateCategories,
     setSelectedStudentId,
     setActiveTab,
-  } = useAulora();
+  } = useMetricLearn();
 
   const [selectedCategoryId, setSelectedCategoryId] = useState<string>('all');
   const [showAddColumnModal, setShowAddColumnModal] = useState(false);
@@ -894,7 +894,7 @@ export const GradebookView: React.FC = () => {
                 </div>
               </div>
               <p className="text-[11px] text-on-surface-variant">
-                Puedes calificar sobre 10, 20 o 100: Aulora lo normaliza automáticamente a escala 0–10 en las medias.
+                Puedes calificar sobre 10, 20 o 100: MetricLearn lo normaliza automáticamente a escala 0–10 en las medias.
               </p>
               <div>
                 <label className="block text-xs font-semibold text-on-surface-variant mb-1">

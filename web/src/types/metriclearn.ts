@@ -42,6 +42,7 @@ export interface UserProfile {
   uid: string;
   email: string;
   displayName: string;
+  role: 'teacher' | 'student';
   roleTitle: string;
   department: string;
   schoolIds: string[];
@@ -220,7 +221,7 @@ export interface QuickNote {
   createdAt: string;
 }
 
-export interface AuloraDataset {
+export interface MetricLearnDataset {
   courses: Course[];
   students: Student[];
   assessments: Record<string, Assessment[]>;

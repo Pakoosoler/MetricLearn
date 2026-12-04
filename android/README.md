@@ -1,6 +1,6 @@
-# Aulora Android — Blueprint de Arquitectura (Siguiente Fase)
+# MetricLearn Android — Blueprint de Arquitectura (Siguiente Fase)
 
-Esta carpeta alojará el proyecto nativo **Android (Kotlin + Jetpack Compose + Material 3)** basado en las pantallas móviles de `Diseño bbase/` (*Aulora Faculty Go / Companion UI*).
+Esta carpeta alojará el proyecto nativo **Android (Kotlin + Jetpack Compose + Material 3)** basado en las pantallas móviles de `Diseño bbase/` (*MetricLearn Faculty Go / Companion UI*).
 
 ## Stack Tecnológico Recomendado
 - **Lenguaje:** Kotlin 2.x + Coroutines + Flow

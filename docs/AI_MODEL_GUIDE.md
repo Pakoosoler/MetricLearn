@@ -1,6 +1,6 @@
-# Guía de Modelos de IA Recomendados para Desarrollar Aulora
+# Guía de Modelos de IA Recomendados para Desarrollar MetricLearn
 
-Para optimizar **coste, velocidad y calidad** durante el desarrollo de Aulora (Web + Firebase + Android), no conviene usar el mismo modelo para todo. Aquí tienes la matriz recomendada según la tarea concreta:
+Para optimizar **coste, velocidad y calidad** durante el desarrollo de MetricLearn (Web + Firebase + Android), no conviene usar el mismo modelo para todo. Aquí tienes la matriz recomendada según la tarea concreta:
 
 ---
 

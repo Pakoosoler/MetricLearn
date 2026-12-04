@@ -4,7 +4,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
 
     // ===============================================================
-    // Assumed Data Model
+    // MetricLearn — Firestore Security Rules & Assumed Data Model
     // ===============================================================
     //
     // Collection: users/{uid}
@@ -16,7 +16,7 @@ service cloud.firestore {
     //   - roleTitle: string (optional, <= 80 chars)
     //   - department: string (optional, <= 80 chars)
     //   - photoURL: string | null (optional, valid http(s) URL, <= 500 chars)
-    //   - role: string (optional, 'teacher' on create, immutable on update)
+    //   - role: string (optional, in ['teacher', 'student'] on create, immutable on update; schema allows ['teacher', 'student', 'admin'])
     //   - schoolIds: list<string> (optional, <= 10 items; empty on create; on update only verified school memberships may be added)
     //   - activeCycle: string (optional, 1..32 chars)
     //   - metricsConfig: map | null (optional, <= 20 entries; teacher default metrics configuration)
@@ -41,7 +41,7 @@ service cloud.firestore {
     //   - displayName: string (required, 1..100 chars)
     //   - email: string (required, valid email, <= 254 chars)
     //   - photoURL: string | null (optional, valid http(s) URL, <= 500 chars)
-    //   - role: string (optional, in ['teacher', 'tutor', 'faculty'])
+    //   - role: string (optional, in ['teacher', 'tutor', 'faculty', 'student'])
     //   - department: string | null (optional, <= 80 chars)
     //   - updatedAt: timestamp | ISO string (optional)
     //
@@ -249,7 +249,7 @@ service cloud.firestore {
              (!('roleTitle' in data) || (data.roleTitle is string && data.roleTitle.size() <= 80)) &&
              (!('department' in data) || (data.department is string && data.department.size() <= 80)) &&
              (!('photoURL' in data) || data.photoURL == null || isValidUrl(data.photoURL)) &&
-             (!('role' in data) || data.role in ['teacher', 'admin']) &&
+             (!('role' in data) || data.role in ['teacher', 'student', 'admin']) &&
              (!('schoolIds' in data) || (data.schoolIds is list && data.schoolIds.size() <= 10)) &&
              (!('activeCycle' in data) || (data.activeCycle is string && data.activeCycle.size() >= 1 && data.activeCycle.size() <= 32)) &&
              (!('metricsConfig' in data) || data.metricsConfig == null || isValidMetricsConfig(data.metricsConfig)) &&
@@ -290,7 +290,7 @@ service cloud.firestore {
              data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100 &&
              isValidEmail(data.email) &&
              (!('photoURL' in data) || data.photoURL == null || isValidUrl(data.photoURL)) &&
-             (!('role' in data) || data.role in ['teacher', 'tutor', 'faculty']) &&
+             (!('role' in data) || data.role in ['teacher', 'tutor', 'faculty', 'student']) &&
              (!('department' in data) || data.department == null || (data.department is string && data.department.size() <= 80)) &&
              (!('updatedAt' in data) || isValidTimestampOrIso(data.updatedAt));
     }
@@ -564,7 +564,7 @@ service cloud.firestore {
       allow create: if isOwner(uid) &&
                        uidUnchanged() &&
                        isValidUser(request.resource.data, uid) &&
-                       (!('role' in request.resource.data) || request.resource.data.role == 'teacher') &&
+                       (!('role' in request.resource.data) || request.resource.data.role in ['teacher', 'student']) &&
                        isValidUserSchoolIdsCreate(request.resource.data);
       allow update: if isOwner(uid) &&
                        uidNotModified() &&

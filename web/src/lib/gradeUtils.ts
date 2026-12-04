@@ -5,7 +5,7 @@ import type {
   RubricLevel,
   Student,
   TermId,
-} from '../types/aulora';
+} from '../types/metriclearn';
 
 export const RUBRIC_SCORE_MAP: Record<RubricLevel, number> = {
   L1: 4.5,
@@ -162,7 +162,7 @@ export function exportGradebookToCsv(
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `aulora-${courseTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${termId}.csv`;
+  link.download = `metriclearn-${courseTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-${termId}.csv`;
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

@@ -9,13 +9,13 @@
     "providers": {
       "emailPassword": true,
       "googleSignIn": {
-        "oAuthBrandDisplayName": "Aulora",
+        "oAuthBrandDisplayName": "MetricLearn",
         "supportEmail": "paco.soler.alba@gmail.com"
       }
     }
   },
   "hosting": {
-    "site": "aulora",
+    "site": "metriclearn",
     "public": "web/dist",
     "ignore": [
       "firebase.json",

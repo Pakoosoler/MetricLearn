@@ -1,7 +1,7 @@
 import type {
   Assessment,
   AttendanceDayDoc,
-  AuloraDataset,
+  MetricLearnDataset,
   BehaviorLog,
   Category,
   Course,
@@ -10,7 +10,7 @@ import type {
   GradeValue,
   RoundingMode,
   TermId,
-} from '../types/aulora';
+} from '../types/metriclearn';
 import { computeMedian, resolveNumericScore } from './gradeUtils';
 
 export const DEFAULT_METRICS_CONFIG: CourseMetricsConfig = {
@@ -623,7 +623,7 @@ export function computeCourseAutoStats(
  */
 export function computeStudentCrossCourseSummary(
   studentId: string,
-  dataset: AuloraDataset,
+  dataset: MetricLearnDataset,
   activeCourse: Course | null,
   activeTerm: TermId,
 ) {

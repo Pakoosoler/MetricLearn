@@ -13,12 +13,12 @@ import {
   UserPlus,
   UserX,
 } from 'lucide-react';
-import { useAulora } from '../context/AuloraContext';
+import { useMetricLearn } from '../context/MetricLearnContext';
 import {
   computeStudentAttendanceSummary,
   resolveCourseMetricsConfig,
 } from '../lib/metricsEngine';
-import type { AttendanceStatus } from '../types/aulora';
+import type { AttendanceStatus } from '../types/metriclearn';
 import { AddStudentModal } from '../components/AddStudentModal';
 
 const QUICK_BADGES = [
@@ -59,7 +59,7 @@ export const AttendanceBehaviorView: React.FC = () => {
     commitAttendanceToSis,
     addBehaviorLog,
     setActiveTab,
-  } = useAulora();
+  } = useMetricLearn();
 
   const [viewMode, setViewMode] = useState<'seating' | 'roster'>('seating');
   const [armedBadge, setArmedBadge] = useState<(typeof QUICK_BADGES)[number] | null>(null);
